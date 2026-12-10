@@ -82,9 +82,32 @@ A cutting-edge suite of high-performance developer tools, multimedia creation su
 
 ---
 
+### ⚡ Featured AI Infrastructure: [boltkv](https://github.com/Utkarsh01-Hey/boltkv)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PROJECT      : boltkv (Predictive SSD-Backed KV Cache for LLMs)             │
+│ REPOSITORY   : https://github.com/Utkarsh01-Hey/boltkv                      │
+│ STACK        : C++20 • CUDA • nanobind • PyTorch • Direct NVMe              │
+│ ARCHITECTURE : Predictive Layer-Lookahead • Zero-Copy HBM/SSD Overlap       │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+> **boltkv** stores LLM KV-cache blocks on **NVMe SSDs** and uses **predictive prefetching** (layer-lookahead + heavy-hitter attention prioritization) overlapped with GPU compute to deliver **RAM-like effective latency** at **terabyte-scale SSD capacity**.
+
+- ⚡ **Direct GPU-to-NVMe & Local SSD Modes**: Supports both warp-level `RawNvme` I/O and zero-setup `LocalFile` user-SSD caching with 4 KiB-aligned LRU eviction.
+- 🧠 **Predictive Prefetcher**: Overlaps SSD reads for layer $L+1$ with active layer $L$ GPU compute so I/O latency is hidden behind attention/FFN execution.
+- 🐍 **PyTorch Zero-Copy Connector**: `BoltKVConnector` + `nanobind` `ndarray` bindings for seamless LLM KV-cache offloading.
+
+👉 **[Explore boltkv on GitHub →](https://github.com/Utkarsh01-Hey/boltkv)**
+
+---
+
 ### 🛠️ Hardware & Software Protocols
 
 <p align="center">
+  <img src="https://img.shields.io/badge/C%2B%2B20-060606?style=for-the-badge&logo=cplusplus&logoColor=c5ff4a" />
+  <img src="https://img.shields.io/badge/CUDA-060606?style=for-the-badge&logo=nvidia&logoColor=c5ff4a" />
   <img src="https://img.shields.io/badge/TypeScript-060606?style=for-the-badge&logo=typescript&logoColor=c5ff4a" />
   <img src="https://img.shields.io/badge/JavaScript-060606?style=for-the-badge&logo=javascript&logoColor=c5ff4a" />
   <img src="https://img.shields.io/badge/Python-060606?style=for-the-badge&logo=python&logoColor=c5ff4a" />
